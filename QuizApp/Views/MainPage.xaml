@@ -45,7 +45,7 @@
               Text="Cierto"
               VerticalOptions="Center"
               Command="{Binding Path=VerificarRespuestaCommand}"
-              TextColor="Black">
+              TextColor="Green">
 
                 <!--Cadena de Parametros-->
                 <Button.CommandParameter>
