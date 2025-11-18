@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:system="clr-namespace:System;assembly=mscorlib"
+             x:Class="QuizApp.Views.MainPage"
+             Title="Inico">
+    <Grid
+      RowDefinitions="*,*,Auto">
+        <Grid
+          Grid.Row="0"
+          Grid.Column="0"
+          ColumnDefinitions="Auto,*,Auto">
+            <ImageButton
+              Source="arrow_left_nav_icon.png"
+                Command="{Binding Path= IrAPreguntaAnteriorCommand}"
+              />
+            <Border
+             Grid.Row="0"
+             Grid.Column="1"
+              Stroke="Gray"
+              BackgroundColor="LightGray">
+                <Label
+                 Text="{Binding Path=TextoDeLaPregunta}"
+                  VerticalOptions="Center"
+                  HorizontalOptions="Center"
+                  FontSize="Medium"
+                  HorizontalTextAlignment="Center"></Label>
+            </Border>
+
+            <ImageButton
+              Grid.Row="0"
+              Grid.Column="2"
+              Source="arrow_right_nav_icon.png"
+                    Command="{Binding Path=IrAPreguntaSiguienteCommand}"
+                
+              />
+        </Grid>
+
+        <HorizontalStackLayout
+          Grid.Row="1"
+          Grid.Column="0"
+          Spacing="36"
+          HorizontalOptions="Center">
+            <Button
+              Text="Cierto"
+              VerticalOptions="Center"
+              Command="{Binding Path=VerificarRespuestaCommand}"
+              TextColor="Black">
+
+                <!--Cadena de Parametros-->
+                <Button.CommandParameter>
+                    <system:Boolean>True</system:Boolean>
+                </Button.CommandParameter>
+           
+            </Button>
+            
+            <Button
+              Text="Falso"
+              VerticalOptions="Center"
+            Command="{Binding Path=VerificarRespuestaCommand}"
+              TextColor="Black">
+                
+                <!--Cadena de Parametros-->
+                <Button.CommandParameter>
+                    <system:Boolean>False</system:Boolean>
+                </Button.CommandParameter>
+            </Button>
+
+        </HorizontalStackLayout>
+        <Label
+          Grid.Row="2"
+          Grid.Column="0"
+          Text="{Binding Path=TextoDelResultado}"
+          HorizontalOptions="Center"
+          VerticalOptions="Center"
+          FontSize="Medium"
+          TextColor="Black"
+          Margin="36"/>
+    </Grid>
+</ContentPage>
